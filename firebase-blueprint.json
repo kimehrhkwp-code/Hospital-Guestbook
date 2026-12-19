@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "GuestbookEntry": {
+      "title": "GuestbookEntry",
+      "description": "A public one-line hospital guestbook entry created without requiring login. Contains no PII (no email, phone, or address).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name or nickname of the visitor leaving the note.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "message": {
+          "type": "string",
+          "description": "Short one-line thank you or encouragement message for the hospital.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (request.time via serverTimestamp())."
+        }
+      },
+      "required": ["name", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/guestbook/{entryId}": {
+      "schema": { "$ref": "GuestbookEntry" },
+      "description": "Append-only public collection of hospital guestbook messages sorted newest-first by createdAt."
+    }
+  }
+}

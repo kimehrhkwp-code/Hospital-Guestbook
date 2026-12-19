@@ -1,0 +1,6 @@
+{
+  "name": "병원 방명록",
+  "description": "병원을 방문하신 분들이 감사와 응원의 한 줄 메시지를 남길 수 있는 심플하고 깔끔한 한 줄 방명록 웹 앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
